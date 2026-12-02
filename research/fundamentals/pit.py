@@ -221,7 +221,87 @@ def _flow_records(g: pd.DataFrame) -> list[dict]:
     if "form" in g.columns:
         annual = g["form"].str.startswith(_ANNUAL_PREFIXES, na=False)
         g = g[(g["ndur"] < 4) | annual]
-    return g.to_dict("records")
+    return _refiled(g.to_dict("records"))
+
+
+def _refiled(recs: list[dict]) -> list[dict]:
+    """ПНЛ17 (вариант 1): a quarter refiled in a later report F with a value off by more
+    than _GUARD_TOL from its FIRST value keeps the first value when F itself still adds
+    up to it and not to the new one. Повторно подаденото тримесечие пази първата си
+    стойност, ако самият отчет F я сглобява от натрупаните си нива, а новата не.
+
+        implied = C - front - back   (C: a cumulative level of F covering the quarter;
+                                      front: a lower level of F with C's start, or F's
+                                      discrete quarters; back: F's discrete quarters)
+        old wins  <=>  some implied == first and no implied == new   (within _GUARD_TOL)
+
+    PPG Q1 2026: 382 in the 10-Q of 2026-04-29, 385 in the 10-Q of 2026-07-29, whose
+    H1 819 - Q2 437 = 382. Nothing in F to add up, or F adding up to the new value, to
+    both or to neither: latest-filed wins as before. The verdict reads only F, so it is
+    point-in-time. ПНЛ17 measured it at the bar 2026-09-11: 15 of 15 changed sums moved
+    toward the independent sum (PNL17-OTCHET.md)."""
+    if _GUARD_TOL is None:
+        return recs
+
+    def off(a: float, b: float) -> bool:
+        return abs(a - b) > _GUARD_TOL * max(abs(a), abs(b), 1.0)
+
+    by_filed: dict = {}
+    for r in recs:
+        by_filed.setdefault(r["filed"], []).append(r)
+    first: dict = {}
+    fix: dict = {}
+    for i in sorted((i for i, r in enumerate(recs) if r["ndur"] == 1), key=lambda i: recs[i]["filed"]):
+        r = recs[i]
+        f = first.setdefault((r["period_start"], r["period_end"]), r)
+        if f is r or not (r["filed"] > f["filed"] and off(r["value"], f["value"])):
+            continue
+        implied = _added_up(by_filed[r["filed"]], r)
+        if any(not off(v, f["value"]) for v in implied) and not any(not off(v, r["value"]) for v in implied):
+            fix[i] = f["value"]
+    if not fix:
+        return recs
+    return [dict(r, value=fix[i]) if i in fix else r for i, r in enumerate(recs)]
+
+
+def _added_up(frecs: list[dict], q: dict) -> list[float]:
+    """Every value of the quarter ``q`` that the report's own facts ``frecs`` add up to
+    (see _refiled): each cumulative level covering q, minus the rest of it from frecs."""
+    def near(a, b) -> bool:
+        return abs((a - b).days) <= _JOIN_TOL
+
+    ps, pe = q["period_start"], q["period_end"]
+    disc = [r for r in frecs if r["ndur"] == 1 and not (near(r["period_start"], ps) and near(r["period_end"], pe))]
+
+    def tile(start, end):
+        if near(start - _DAY, end):
+            return 0.0
+        tot, cur = 0.0, start
+        for _ in range(4):
+            h = [r for r in disc if near(r["period_start"], cur)]
+            if not h:
+                return None
+            tot += h[-1]["value"]
+            if near(h[-1]["period_end"], end):
+                return tot
+            cur = h[-1]["period_end"] + _DAY
+        return None
+
+    tol = pd.Timedelta(days=_JOIN_TOL)
+    out = []
+    for c in sorted((r for r in frecs if r["ndur"] >= 2), key=lambda r: r["ndur"]):
+        if not (c["period_start"] <= ps + tol and c["period_end"] >= pe - tol):
+            continue
+        if near(c["period_start"], ps):
+            front = 0.0
+        else:
+            low = [r for r in frecs if 2 <= r["ndur"] < c["ndur"]
+                   and near(r["period_start"], c["period_start"]) and near(r["period_end"], ps - _DAY)]
+            front = low[-1]["value"] if low else tile(c["period_start"], ps - _DAY)
+        back = 0.0 if near(c["period_end"], pe) else tile(pe + _DAY, c["period_end"])
+        if front is not None and back is not None:
+            out.append(c["value"] - front - back)
+    return out
 
 
 def _segments(recs: list[dict]) -> list[dict]:
