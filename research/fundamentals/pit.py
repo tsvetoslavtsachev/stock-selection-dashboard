@@ -114,6 +114,22 @@ _GUARD_TOL = 0.005
 # Starts of cumulative levels within this many days of each other are one fiscal
 # year: a 10-Q tag may start a day or a few after the 10-K's (ПНЛ12, Р5.2).
 _START_TOL = 7
+# Р3, вариант (б) (Ц. 19.11.2026; ПНЛ16): the 12-month window is MIXED when it runs
+# through a restatement that the annual report has not caught up with yet. The sum is
+# never changed; ``ttm_window`` only says so in ``mixed``.
+#   seam F = a filing that changes the LATEST known value of a cumulative level
+#            (2-4 quarters: H1, 9M, FY) of the concept by more than _GUARD_TOL,
+#            for a period that STARTS before the window (one the window covers
+#            whole telescopes into the new level: a 10-K/A of the year itself) and
+#            ends no earlier than _MIX_BACK_DAYS before the window's start (the
+#            window's own comparatives), and by more than
+#            _GUARD_TOL of |TTM| (below that the mix is inside the tolerance);
+#   mixed  = some piece of the window was filed by a seam F and another piece of
+#            the window was filed before F.
+# Measured by ПНЛ16 at the bar 2026-09-11 (PNL16-OTCHET.md): 6 of 500 names; the
+# re-filed single quarters of the equity table (PPG Q1 2026: 382 -> 385) are not a
+# new vintage and are left out on purpose.
+_MIX_BACK_DAYS = 366
 
 
 # ---------------------------------------------------------------------------
@@ -377,13 +393,15 @@ def ttm_window(g: pd.DataFrame, stale_ref=None) -> dict:
     """TTM of one (ticker, concept) from the facts in ``g`` (already filtered to
     filed <= D): the latest twelve months that the facts tile WITHOUT a hole.
 
-    Returns {"value", "start", "end", "q_ends", "stale"}; value NaN when no four contiguous
+    Returns {"value", "start", "end", "q_ends", "stale", "mixed"}; value NaN when no four contiguous
     quarters exist, or when ``stale_ref`` (the ticker's latest revenues period_end)
     is given and the window ends more than _STALE_TTM_DAYS before it: a sum of
     quarters from years ago is not a trailing twelve months (INTC D&A from 2019).
-    A stale sum of exactly 0 stays 0 with ``stale`` True: a flow that stopped."""
-    empty = {"value": np.nan, "start": None, "end": None, "q_ends": [], "stale": False}
-    segs = _segments(_flow_records(g))
+    A stale sum of exactly 0 stays 0 with ``stale`` True: a flow that stopped.
+    ``mixed`` (Р3, see _MIX_BACK_DAYS) never changes ``value``."""
+    empty = {"value": np.nan, "start": None, "end": None, "q_ends": [], "stale": False, "mixed": False}
+    recs = _flow_records(g)
+    segs = _segments(recs)
     if not segs:
         return empty
     last = max(s["end"] for s in segs)
@@ -399,8 +417,34 @@ def ttm_window(g: pd.DataFrame, stale_ref=None) -> dict:
         if stale and value != 0.0:
             return {**empty, "end": end, "stale": True}
         return {"value": value, "start": ch[0]["begin"],
-                "end": end, "q_ends": [s["end"] for s in ch], "stale": stale}
+                "end": end, "q_ends": [s["end"] for s in ch], "stale": stale,
+                "mixed": _mixed(recs, ch, value)}
     return empty
+
+
+def _mixed(recs: list[dict], ch: list[dict], value: float) -> bool:
+    """Р3: does the window ``ch`` (sum ``value``) mix two vintages? See _MIX_BACK_DAYS."""
+    if _GUARD_TOL is None:
+        return False
+
+    def off(a: float, b: float, scale: float) -> bool:
+        return abs(a - b) > _GUARD_TOL * scale
+
+    start = ch[0]["begin"]
+    floor = start - pd.Timedelta(days=_MIX_BACK_DAYS)
+    last: dict = {}
+    seams: set = set()
+    for r in sorted(recs, key=lambda r: r["filed"]):
+        k = (r["period_start"], r["period_end"])
+        p = last.get(k)
+        if (p is not None and r["filed"] > p["filed"] and r["ndur"] >= 2 and k[1] >= floor
+                and (start - k[0]).days > _JOIN_TOL
+                and off(r["value"], p["value"], max(abs(r["value"]), abs(p["value"]), 1.0))
+                and off(r["value"], p["value"], max(abs(value), 1.0))):
+            seams.add(r["filed"])
+        if p is None or r["filed"] > p["filed"]:
+            last[k] = r
+    return any(s["filed"] in seams and any(o["filed"] < s["filed"] for o in ch) for s in ch)
 
 
 def _ttm_from_quarters(qdf: pd.DataFrame) -> float:
