@@ -236,8 +236,9 @@ def _refiled(recs: list[dict]) -> list[dict]:
         old wins  <=>  some implied == first and no implied == new   (within _GUARD_TOL)
 
     PPG Q1 2026: 382 in the 10-Q of 2026-04-29, 385 in the 10-Q of 2026-07-29, whose
-    H1 819 - Q2 437 = 382. Nothing in F to add up, or F adding up to the new value, to
-    both or to neither: latest-filed wins as before. The verdict reads only F, so it is
+    H1 819 - Q2 437 = 382. F adding up to neither: asked once more with F's other refiled
+    quarters at their first values (ПНЛ18, below). Nothing in F to add up, or F adding up
+    to the new value, to both or still to neither: latest-filed wins as before. The verdict reads only F, so it is
     point-in-time. ПНЛ17 measured it at the bar 2026-09-11: 15 of 15 changed sums moved
     toward the independent sum (PNL17-OTCHET.md)."""
     if _GUARD_TOL is None:
@@ -256,8 +257,32 @@ def _refiled(recs: list[dict]) -> list[dict]:
         f = first.setdefault((r["period_start"], r["period_end"]), r)
         if f is r or not (r["filed"] > f["filed"] and off(r["value"], f["value"])):
             continue
-        implied = _added_up(by_filed[r["filed"]], r)
-        if any(not off(v, f["value"]) for v in implied) and not any(not off(v, r["value"]) for v in implied):
+        frecs = by_filed[r["filed"]]
+        implied = _added_up(frecs, r)
+        old = any(not off(v, f["value"]) for v in implied)
+        new = any(not off(v, r["value"]) for v in implied)
+        if implied and not old and not new:
+            # ПНЛ18: „нито една“. F преписва и съседните тримесечия, а натрупаните му нива
+            # се връщат към старите стойности. Питаме отново, като всяко друго единично
+            # тримесечие на F, преписано с над _GUARD_TOL спрямо първата си стойност
+            # (подадена преди F), влиза с първата си стойност:
+            #     implied' = C - front' - back'
+            #     old wins  <=>  some implied' == first and no implied' == new
+            # PPG 10-Q 2025-10-29: 9M 1276, Q1 378 (first 373), Q2 458 (first 450), Q3 453;
+            # 1276 - 378 - 453 = 445 is neither, 1276 - 373 - 453 = 450 is the first.
+            # Only here: where F adds up with its own values (ACGL 10-K 2013, the 2011
+            # quarters moved inside an unchanged year) the second question would wrongly
+            # pick the old values. ПНЛ18 measured it (PNL18-OTCHET.md): at the bar
+            # 2026-09-11 3 of 3 changed sums toward the independent sum.
+            def as_first(q):
+                p = first.get((q["period_start"], q["period_end"])) if q["ndur"] == 1 else None
+                if p is not None and p["filed"] < q["filed"] and off(q["value"], p["value"]):
+                    return dict(q, value=p["value"])
+                return q
+            implied = _added_up([as_first(q) for q in frecs], r)
+            old = any(not off(v, f["value"]) for v in implied)
+            new = any(not off(v, r["value"]) for v in implied)
+        if old and not new:
             fix[i] = f["value"]
     if not fix:
         return recs
