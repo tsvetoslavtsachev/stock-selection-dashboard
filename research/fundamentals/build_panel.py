@@ -435,6 +435,23 @@ _GP_FROM_COST: dict[str, str] = {
     **dict.fromkeys(["DGX", "EQIX", "FICO", "KLAC", "LYB", "NFLX", "OKE", "VLO"], _COR),
     "CASY": "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization",
 }
+# Р4-7 (ПНЛ15, 02.12.2026; Ц.: „(1) Р4-7 за четирите“): a net-income period the series
+# lacks even after Р4-2 is the basic-EPS numerator (after preferred) PLUS the preferred
+# dividends of the SAME filing and period (accn, start, end). Written because of EIX, whose
+# after-preferred tag fails Р4-2 by exactly the preferred dividends. Proven gap by gap with
+# the Р4-2 proof (_gap_periods: both sides, В1, _FALLBACK_TOL); the preferred tags are tried
+# in this order, each only on the gaps the earlier ones left. Only missing periods: no
+# existing record changes. Measured on all 504 names (panel\pnl15\kato_eix.csv): 9 gaps at
+# TFC (2026, forward), NI, XEL, EOG pass at 0.000%; EIX itself does NOT (its NetIncomeLoss
+# mixes definitions across filings: with and without the preferred of SCE) and keeps
+# pe_history_thin.
+_NI_AVAIL_TAG = "NetIncomeLossAvailableToCommonStockholdersBasic"
+_PREF_DIV_TAGS = (
+    "PreferredStockDividendsIncomeStatementImpact",
+    "DividendsPreferredStock",
+    "PreferredStockDividendsAndOtherAdjustments",
+    "PreferredStockDividends",
+)
 
 
 def load_universe(path: Path = _UNIVERSE_PATH) -> list[tuple[str, str]]:
@@ -1150,9 +1167,44 @@ def _fill_with_fallbacks(facts: dict, concept: str, chain: list[dict]) -> tuple[
         if new:
             out.extend(new)
             admitted.append(tag)
+    if concept == "net_income" and out:
+        out, more = _fill_with_preferred(facts, out)
+        admitted += more
     if concept == "dividends_paid":
         out, more = _continue_dividends(facts, out)
         admitted += more
+    return out, admitted
+
+
+def _avail_plus_preferred(facts: dict, pref_tag: str) -> list[dict]:
+    """Р4-7: _NI_AVAIL_TAG plus pref_tag from ONE filing (same accn, start, end); the first
+    fact per key on each side. A period without the preferred fact in that filing is absent."""
+    pref: dict[tuple, float] = {}
+    for r in _facts_for_tag(facts, "us-gaap", pref_tag, _USD):
+        if _valid(r):
+            pref.setdefault((r.get("accn"), r.get("start", ""), r["end"]), r["val"])
+    out: dict[tuple, dict] = {}
+    for r in _facts_for_tag(facts, "us-gaap", _NI_AVAIL_TAG, _USD):
+        k = (r.get("accn"), r.get("start", ""), r["end"])
+        if _valid(r) and k in pref and k not in out:
+            out[k] = dict(r, val=r["val"] + pref[k])
+    return list(out.values())
+
+
+def _fill_with_preferred(facts: dict, series: list[dict]) -> tuple[list[dict], list[str]]:
+    """Р4-7 (see _PREF_DIV_TAGS): the proven gaps of the net-income series filled with the
+    after-preferred tag plus the preferred dividends. Returns (records, tags_admitted)."""
+    out, admitted = list(series), []
+    for pref_tag in _PREF_DIV_TAGS:
+        cand = _avail_plus_preferred(facts, pref_tag)
+        if not cand:
+            continue
+        kinds = _gap_periods(out, cand)
+        label = f"{_NI_AVAIL_TAG}+{pref_tag}"
+        new = [dict(r, _rule="Р4-7", _tag=label) for r in cand if _period(r) in kinds]
+        if new:
+            out.extend(new)
+            admitted.append(label)
     return out, admitted
 
 

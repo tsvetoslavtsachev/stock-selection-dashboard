@@ -2033,6 +2033,8 @@ EOG,dividends_paid,2025-01-01,2025-12-31,2026-02-24,Р4-1,PaymentsOfOrdinaryDivi
 EOG,dividends_paid,2026-01-01,2026-03-31,2026-05-05,Р4-1,PaymentsOfOrdinaryDividends
 EOG,dividends_paid,2026-01-01,2026-06-30,2026-08-04,Р4-1,PaymentsOfOrdinaryDividends
 EOG,dividends_paid,2026-01-01,2026-09-30,2026-11-05,Р4-1,PaymentsOfOrdinaryDividends
+EOG,net_income,2008-01-01,2008-09-30,2009-11-05,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividends
+EOG,net_income,2008-07-01,2008-09-30,2009-11-05,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividends
 EQIX,gross_profit,2021-01-01,2021-03-31,2021-04-30,Р4-6,Revenues-CostOfRevenue
 EQIX,gross_profit,2021-01-01,2021-03-31,2022-04-29,Р4-6,Revenues-CostOfRevenue
 EQIX,gross_profit,2021-01-01,2021-06-30,2021-07-30,Р4-6,Revenues-CostOfRevenue
@@ -4484,6 +4486,20 @@ NFLX,gross_profit,2026-01-01,2026-06-30,2026-07-17,Р4-6,Revenues-CostOfRevenue
 NFLX,gross_profit,2026-01-01,2026-09-30,2026-10-21,Р4-6,Revenues-CostOfRevenue
 NFLX,gross_profit,2026-04-01,2026-06-30,2026-07-17,Р4-6,Revenues-CostOfRevenue
 NFLX,gross_profit,2026-07-01,2026-09-30,2026-10-21,Р4-6,Revenues-CostOfRevenue
+NI,net_income,2018-04-01,2018-06-30,2018-08-01,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2018-04-01,2018-06-30,2019-02-20,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2018-04-01,2018-06-30,2019-07-31,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2018-04-01,2018-06-30,2020-02-28,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2018-07-01,2018-09-30,2018-11-01,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2018-07-01,2018-09-30,2019-02-20,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2018-07-01,2018-09-30,2019-10-30,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2018-07-01,2018-09-30,2020-02-28,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2018-10-01,2018-12-31,2019-02-20,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2018-10-01,2018-12-31,2020-02-28,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2019-01-01,2019-06-30,2019-07-31,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2019-01-01,2019-06-30,2020-08-05,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2019-01-01,2019-09-30,2019-10-30,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
+NI,net_income,2019-01-01,2019-09-30,2020-11-02,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividendsIncomeStatementImpact
 NRG,dividends_paid,2026-01-01,2026-03-31,2026-05-06,резерв напред,PaymentsOfOrdinaryDividends
 NRG,dividends_paid,2026-01-01,2026-06-30,2026-08-04,резерв напред,PaymentsOfOrdinaryDividends
 NRG,dividends_paid,2026-01-01,2026-09-30,2026-11-09,резерв напред,PaymentsOfOrdinaryDividends
@@ -6053,6 +6069,11 @@ TEL,net_income,2013-12-28,2014-03-28,2015-04-23,Р4-2 по средата,NetInc
 TEL,net_income,2013-12-28,2014-03-28,2015-11-10,Р4-2 по средата,NetIncomeLossAvailableToCommonStockholdersBasic
 TEL,net_income,2014-06-28,2014-09-26,2014-11-12,Р4-2 по средата,NetIncomeLossAvailableToCommonStockholdersBasic
 TEL,net_income,2014-06-28,2014-09-26,2015-11-10,Р4-2 по средата,NetIncomeLossAvailableToCommonStockholdersBasic
+TFC,net_income,2026-01-01,2026-03-31,2026-05-01,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+DividendsPreferredStock
+TFC,net_income,2026-01-01,2026-06-30,2026-07-31,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+DividendsPreferredStock
+TFC,net_income,2026-01-01,2026-09-30,2026-10-28,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+DividendsPreferredStock
+TFC,net_income,2026-04-01,2026-06-30,2026-07-31,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+DividendsPreferredStock
+TFC,net_income,2026-07-01,2026-09-30,2026-10-28,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+DividendsPreferredStock
 TGT,net_income,2009-02-01,2010-01-30,2012-03-15,Р4-2 начало,NetIncomeLossAvailableToCommonStockholdersBasic
 TGT,net_income,2010-01-31,2010-05-01,2012-03-15,Р4-2 начало,NetIncomeLossAvailableToCommonStockholdersBasic
 TGT,net_income,2010-01-31,2010-10-30,2011-11-23,Р4-2 начало,NetIncomeLossAvailableToCommonStockholdersBasic
@@ -6779,6 +6800,16 @@ WEC,net_income,2020-10-01,2020-12-31,2021-02-25,Р4-2 по средата,NetInc
 WELL,net_income,2019-10-01,2019-12-31,2020-02-14,Р4-2 по средата,NetIncomeLossAvailableToCommonStockholdersBasic
 WELL,net_income,2019-10-01,2019-12-31,2021-02-10,Р4-2 по средата,NetIncomeLossAvailableToCommonStockholdersBasic
 WELL,net_income,2020-10-01,2020-12-31,2021-02-10,Р4-2 по средата,NetIncomeLossAvailableToCommonStockholdersBasic
+XEL,net_income,2007-01-01,2007-12-31,2010-02-26,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividends
+XEL,net_income,2008-01-01,2008-09-30,2009-10-30,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividends
+XEL,net_income,2008-01-01,2008-12-31,2010-02-26,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividends
+XEL,net_income,2008-01-01,2008-12-31,2011-02-28,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividends
+XEL,net_income,2008-07-01,2008-09-30,2009-10-30,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividends
+XEL,net_income,2009-01-01,2009-03-31,2010-04-30,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividends
+XEL,net_income,2009-01-01,2009-09-30,2009-10-30,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividends
+XEL,net_income,2009-01-01,2009-09-30,2010-10-29,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividends
+XEL,net_income,2009-07-01,2009-09-30,2009-10-30,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividends
+XEL,net_income,2009-07-01,2009-09-30,2010-10-29,Р4-7,NetIncomeLossAvailableToCommonStockholdersBasic+PreferredStockDividends
 ZTS,dividends_paid,2011-01-01,2011-12-31,2014-03-26,Р4-1,PaymentsOfOrdinaryDividends
 ZTS,dividends_paid,2012-01-01,2012-04-01,2013-05-15,Р4-1,PaymentsOfOrdinaryDividends
 ZTS,dividends_paid,2012-01-01,2012-07-01,2013-08-14,Р4-1,PaymentsOfOrdinaryDividends
