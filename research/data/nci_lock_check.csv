@@ -87,7 +87,7 @@ COP,ProfitLoss,0.000000,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
 COR,ProfitLoss,0.008780,8,4,ProfitLoss,2026-11-26,ProfitLoss,ok
 COST,ProfitLoss,0.000000,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
 CPAY,ProfitLoss,0.010421,8,12,ProfitLoss,2026-11-26,ProfitLoss,ok
-CPRT,ProfitLoss,0.002632,8,30,ProfitLoss,2026-11-26,ProfitLoss,ok
+CPRT,ProfitLoss,0.003008,8,30,ProfitLoss,2026-11-26,ProfitLoss,ok
 CPT,NetIncomeLoss,0.042640,8,17,NetIncomeLoss,2026-11-26,NetIncomeLoss,ok
 CRH,ProfitLoss,0.016031,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
 CRL,ProfitLoss,0.015069,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
@@ -185,7 +185,7 @@ HON,ProfitLoss,0.010528,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
 HONA,ProfitLoss,0.015528,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
 HPE,ProfitLoss,0.005760,8,8,ProfitLoss,2026-11-26,ProfitLoss,ok
 HPQ,ProfitLoss,0.010461,6,16,ProfitLoss,2026-11-26,ProfitLoss,ok
-HRL,ProfitLoss,0.000610,8,33,ProfitLoss,2026-11-26,ProfitLoss,ok
+HRL,ProfitLoss,0.000759,8,33,ProfitLoss,2026-11-26,ProfitLoss,ok
 HSIC,NetIncomeLoss,0.063973,8,0,NetIncomeLoss,2026-11-26,NetIncomeLoss,ok
 HST,ProfitLoss,0.014379,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
 HSY,ProfitLoss,0.000000,8,26,ProfitLoss,2026-11-26,ProfitLoss,ok
@@ -247,7 +247,7 @@ MCHP,ProfitLoss,0.000000,8,16,ProfitLoss,2026-11-26,ProfitLoss,ok
 MCK,NetIncomeLoss,0.064039,8,10,NetIncomeLoss,2026-11-26,NetIncomeLoss,ok
 MCO,ProfitLoss,0.001220,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
 MDLZ,ProfitLoss,0.004038,8,27,ProfitLoss,2026-11-26,ProfitLoss,ok
-MDT,ProfitLoss,0.006124,8,42,ProfitLoss,2026-11-26,ProfitLoss,ok
+MDT,ProfitLoss,0.005904,8,44,ProfitLoss,2026-11-26,ProfitLoss,ok
 MET,ProfitLoss,0.008106,8,28,ProfitLoss,2026-11-26,ProfitLoss,ok
 MGM,NetIncomeLoss,0.396816,8,25,NetIncomeLoss,2026-11-26,NetIncomeLoss,ok
 MKC,ProfitLoss,0.013890,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
@@ -393,7 +393,7 @@ WELL,ProfitLoss,0.018047,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
 WFC,ProfitLoss,0.005375,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
 WM,ProfitLoss,0.000430,8,17,ProfitLoss,2026-11-26,ProfitLoss,ok
 WMB,NetIncomeLoss,0.058917,8,0,NetIncomeLoss,2026-11-26,NetIncomeLoss,ok
-WMT,NetIncomeLoss,0.024060,8,33,NetIncomeLoss,2026-11-26,NetIncomeLoss,ok
+WMT,NetIncomeLoss,0.027616,8,33,NetIncomeLoss,2026-11-26,NetIncomeLoss,ok
 WRB,ProfitLoss,0.001834,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
 WSM,ProfitLoss,0.000000,8,0,ProfitLoss,2026-11-26,ProfitLoss,ok
 WST,ProfitLoss,0.000000,8,123,ProfitLoss,2026-11-26,ProfitLoss,ok

@@ -325,7 +325,11 @@ _FALLBACK_SUMS: dict[str, list[tuple[str, tuple[str, ...]]]] = {
 _SUM_ONLY: dict[str, frozenset[str]] = {
     "Depreciation+AdjustmentForAmortization": frozenset({"CHD"}),
     "PaymentsForFlightEquipment+PaymentsToAcquireOtherProductiveAssets": frozenset({"DAL"}),
-    "SegmentExpenditureAdditionToLongLivedAssets": frozenset({"FCX"}),
+    # VLO (10.12.2026): after 2025-09-30 its filings carry the chain only with a VIE dimension;
+    # the segment total equals PaymentsToAcquireProductiveAssets on 7 of 7 shared periods
+    # (2023-12-31..2025-09-30, the 2025 quarters included). ED (2 of 2, 2021-2022), TPL (7 of 7,
+    # to 2023-09-30) and URI (5 of 5, to 2024-12-31) pass on old periods only: they wait for Ц.
+    "SegmentExpenditureAdditionToLongLivedAssets": frozenset({"FCX", "VLO"}),
 }
 # Names whose D&A tags are not operating D&A: no rows, the gap is explained in G6.
 _DA_NA: dict[str, str] = {

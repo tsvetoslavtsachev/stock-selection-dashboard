@@ -85,3 +85,35 @@ def test_chd_sum_refused_when_a_shared_period_differs():
     recs, admitted = build_panel._continue_with_fallbacks(
         _chd_facts(adjust_q1=60.0), "depreciation_amortization", list(_DDA), "CHD")
     assert admitted == [] and len(recs) == 2
+
+
+# VLO (10.12.2026): SegmentExpenditureAdditionToLongLivedAssets, by name (_SUM_ONLY), equal to
+# PaymentsToAcquireProductiveAssets on 7 of 7 shared periods to 2025-09-30 (values in mln).
+_VLO_CAPEX = [_q("2025-03-31", "2025-01-01", 659.0, "2025-04-30", "o1"),
+              _q("2025-06-30", "2025-04-01", 407.0, "2025-07-30", "o2"),
+              _q("2025-09-30", "2025-01-01", 1475.0, "2025-10-30", "o3")]
+
+
+def _vlo_facts(q1=659.0):
+    seg = [_q("2025-03-31", "2025-01-01", q1, "2025-04-30", "o1"),
+           _q("2025-06-30", "2025-04-01", 407.0, "2025-07-30", "o2"),
+           _q("2025-09-30", "2025-01-01", 1475.0, "2026-10-28", "n1"),   # re-filed comparative
+           _q("2026-09-30", "2026-01-01", 1230.0, "2026-10-28", "n1")]
+    return _facts(PaymentsToAcquireProductiveAssets=_VLO_CAPEX, SegmentExpenditureAdditionToLongLivedAssets=seg)
+
+
+def test_vlo_segment_capex_continues_after_proof():
+    recs, admitted = build_panel._continue_with_fallbacks(_vlo_facts(), "capex", list(_VLO_CAPEX), "VLO")
+    assert admitted == ["SegmentExpenditureAdditionToLongLivedAssets"]
+    assert (recs[-1]["end"], recs[-1]["val"]) == ("2026-09-30", 1230.0) and len(recs) == 4
+
+
+def test_segment_capex_not_admitted_for_names_waiting_for_ts():
+    for ticker in ("URI", "TPL", "ED"):
+        recs, admitted = build_panel._continue_with_fallbacks(_vlo_facts(), "capex", list(_VLO_CAPEX), ticker)
+        assert admitted == [] and len(recs) == 3
+
+
+def test_vlo_segment_capex_refused_when_a_shared_period_differs():
+    recs, admitted = build_panel._continue_with_fallbacks(_vlo_facts(q1=700.0), "capex", list(_VLO_CAPEX), "VLO")
+    assert admitted == [] and len(recs) == 3
